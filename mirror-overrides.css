@@ -1,0 +1,126 @@
+/*
+ * Overrides for the static mirror of totheroot.io.
+ * Linked as the last stylesheet on every page by script/codemods (inject-overrides-css).
+ */
+
+/* The last nav link used to be followed by the search icon and login buttons. */
+.top-bar__links .link:last-child {
+  margin-right: 0;
+}
+
+/* ---------- Primary header on small screens ----------
+ * The live site swaps to a JS hamburger menu below 64em. The mirror keeps the desktop
+ * bar, which (after removing login/search/events/contribute) only holds Home + About. */
+@media only screen and (max-width: 64em) {
+  .top-bar .link,
+  .top-bar .link .link__name {
+    color: #fff;
+  }
+
+  .top-bar .link.router-link-exact-active .link__name {
+    -webkit-text-fill-color: #fff;
+    background: none;
+    border-bottom: 2px solid #fff;
+  }
+}
+
+@media only screen and (max-width: 40em) {
+  .top-bar {
+    height: 4rem;
+  }
+
+  .top-bar .logo {
+    max-width: 9rem;
+  }
+
+  .top-bar__content {
+    gap: 1rem;
+  }
+
+  .top-bar__links .mr-2 {
+    margin-right: 0;
+  }
+
+  .top-bar__links {
+    gap: 1.25rem;
+  }
+
+  .top-bar .link__name {
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- Category bar: scroll horizontally instead of squashing ---------- */
+.categories__links {
+  gap: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.categories__links::-webkit-scrollbar {
+  display: none;
+}
+
+@media only screen and (max-width: 64em) {
+  .categories__links {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Non-interactive leftovers ---------- */
+/* Archived comment sections can't be collapsed anymore. */
+[class*="comment-section"] .title,
+[class*="comment-section"] .title:hover {
+  cursor: default;
+}
+
+[class*="comment-section"] .title__text::after {
+  content: none !important;
+}
+
+span.tag-link,
+span.tag-link:hover {
+  cursor: default;
+}
+
+div.article__likes,
+div.article__comments,
+div.video__likes,
+div.video__comments,
+div.article__likes:hover,
+div.article__comments:hover,
+div.video__likes:hover,
+div.video__comments:hover {
+  color: inherit;
+  cursor: default;
+}
+
+/* ---------- Article body typography: larger headings, tighter spacing ---------- */
+article.article > .article__content h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 2.5rem 0 1rem;
+}
+
+article.article > .article__content h3 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  margin: 2rem 0 0.75rem;
+}
+
+article.article > .article__content h4 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 1.5rem 0 0.5rem;
+}
+
+article.article > .article__content p {
+  margin-bottom: 1.25rem;
+}
+
+article.article > .article__content ul,
+article.article > .article__content ol {
+  margin-bottom: 1.25rem;
+  margin-top: 0;
+}

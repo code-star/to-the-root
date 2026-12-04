@@ -22,3 +22,4 @@ Run grep -r "https://totheroot.io" mirror to catch any leftover absolute links, 
 Fonts or images that CSS never requested during the crawl, such as unused @font-face rules, are not saved.
 
 If a page comes out blank or wrong, tell me which one and I'll adjust the script, for example to wait for a specific selector.
+After mirroring, run the clean-up codemods in `codemods/` (see codemods/README.md).
