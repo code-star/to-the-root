@@ -50,21 +50,53 @@
   }
 }
 
-/* ---------- Category bar: scroll horizontally instead of squashing ---------- */
+/* ---------- Category bar: one horizontally scrollable row on small screens ---------- */
 .categories__links {
   gap: 1.5rem;
   overflow-x: auto;
-  scrollbar-width: none;
+  scrollbar-color: #cfcfcf transparent;
+  scrollbar-width: thin;
   white-space: nowrap;
 }
 
-.categories__links::-webkit-scrollbar {
-  display: none;
-}
-
 @media only screen and (max-width: 64em) {
+  .categories__content {
+    min-width: 0;
+    position: relative;
+  }
+
   .categories__links {
+    -webkit-overflow-scrolling: touch;
+    gap: 1.25rem;
     justify-content: flex-start;
+    overscroll-behavior-x: contain;
+    padding: 0.35rem 2rem 0.35rem 0;
+  }
+
+  .categories__links::-webkit-scrollbar {
+    height: 3px;
+  }
+
+  .categories__links::-webkit-scrollbar-thumb {
+    background: #cfcfcf;
+    border-radius: 3px;
+  }
+
+  .categories__link {
+    flex: 0 0 auto;
+    font-size: 0.8rem;
+  }
+
+  /* Fade at the right edge hints that the row continues. */
+  .categories__content::after {
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff);
+    bottom: 0;
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    right: 1rem;
+    top: 0;
+    width: 2rem;
   }
 }
 
